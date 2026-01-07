@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Planning for Diverse Groups</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --brand-deep: #513873;
+            --brand-dark: #413659;
+            --brand-accent: #C6B4D9;
+            --brand-muted: #9C7F9D;
+            --brand-light: #F2F2F2;
+            --bg-color: #f6f5f8;
+        }
+
+        body { 
+            font-family: 'Helvetica', 'Arial', sans-serif; 
+            background-color: var(--bg-color);
+            color: var(--brand-dark);
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 2%;
+        }
+
+        .instruction-text {
+            color: var(--brand-deep);
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 2.5rem;
+            padding-left: 3%;
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr 80px 1fr;
+            gap: 10px;
+            align-items: center;
+            max-width: 1250px;
+        }
+
+        .step-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(81, 56, 115, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(10px);
+            display: none;
+            height: 230px;
+            flex-direction: column;
+        }
+
+        .step-card.visible {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-title {
+            color: var(--brand-deep);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .step-content {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--brand-dark);
+        }
+
+        /* Main Chunky Arrow */
+        .next-arrow-btn {
+            width: 85px;
+            height: 45px;
+            background-color: var(--brand-deep);
+            clip-path: polygon(0% 20%, 65% 20%, 65% 0%, 100% 50%, 65% 100%, 65% 80%, 0% 80%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+            margin: auto;
+            color: white;
+            font-weight: 900;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            padding-right: 12px;
+        }
+
+        .next-arrow-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .next-arrow-btn:hover {
+            filter: brightness(1.2);
+            transform: scale(1.1) translateX(5px);
+        }
+        
+        .active-pulse {
+            animation: arrow-pulse 2s infinite;
+        }
+
+        @keyframes arrow-pulse {
+            0% { filter: drop-shadow(0 0 0 rgba(81, 56, 115, 0)); }
+            50% { filter: drop-shadow(0 0 10px rgba(81, 56, 115, 0.3)); }
+            100% { filter: drop-shadow(0 0 0 rgba(81, 56, 115, 0)); }
+        }
+
+        /* Bending connector row */
+        .bend-row {
+            grid-column: 1 / span 5;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-right: 15%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            visibility: hidden;
+            cursor: pointer;
+        }
+
+        .bend-row.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .bend-arrow-svg {
+            transition: transform 0.3s ease;
+        }
+
+        .bend-row:hover .bend-arrow-svg {
+            transform: scale(1.05);
+        }
+
+        .bend-label {
+            font-size: 1.3rem; 
+            font-weight: 900;
+            color: var(--brand-deep);
+            margin-right: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .flow-grid {
+                grid-template-columns: 1fr;
+            }
+            .next-arrow-btn, .bend-row { display: none !important; }
+            .step-card { height: auto; margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instruction-text">Safety Planning for Diverse Groups</div>
+
+    <div class="flow-grid">
+        
+        <!-- Row 1 -->
+        <div id="step-0" class="step-card visible">
+            <div class="step-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Aboriginal & Torres Strait Islander
+            </div>
+            <div class="step-content">
+                Recognise that safety is often tied to Kin, Community and Country. Consider that "leaving" can mean a significant loss of support and connection to land.
+            </div>
+        </div>
+
+        <div id="btn-0" class="next-arrow-btn visible active-pulse" onclick="showNext(1)">
+            NEXT
+        </div>
+
+        <div id="step-1" class="step-card">
+            <div class="step-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                Cultural Considerations
+            </div>
+            <div class="step-content">
+                Consider how language and visa status can be tools of control. You might suggest access to <strong>TIS National (131 450)</strong> and recognise that fear of isolation can stop someone from seeking help.
+            </div>
+        </div>
+
+        <div id="btn-1" class="next-arrow-btn" onclick="showNext(2)">
+            NEXT
+        </div>
+
+        <div id="step-2" class="step-card">
+            <div class="step-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                Children & Dependants
+            </div>
+            <div class="step-content">
+                Consider suggesting a "safe room" children can go to if violence starts. You could also discuss safe school pickups and ensure the school knows who is authorised to collect them.
+            </div>
+        </div>
+
+        <!-- Bending Row -->
+        <div id="bend-0" class="bend-row" onclick="showNext(3)">
+            <span class="bend-label">NEXT</span>
+            <svg class="bend-arrow-svg" width="100" height="60" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M90 5C90 5 90 30 50 30C10 30 10 55 10 55" stroke="#513873" stroke-width="6" stroke-linecap="round"/>
+                <path d="M5 50L10 55L15 50" stroke="#513873" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <!-- Row 2 -->
+        <div id="step-3" class="step-card">
+            <div class="step-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="6.5" cy="9.5" r="2.5"/>
+                    <circle cx="10.5" cy="6" r="2.5"/>
+                    <circle cx="14.5" cy="6" r="2.5"/>
+                    <circle cx="18.5" cy="9.5" r="2.5"/>
+                    <path d="M12 12.5c-2.5 0-4.5 1.5-4.5 3.5s1.5 3.5 4.5 3.5 4.5-1.5 4.5-3.5-2-3.5-4.5-3.5z"/>
+                </svg>
+                Pets
+            </div>
+            <div class="step-content">
+                Recognise that many will not leave if their pet is at risk. You might suggest looking into pet-friendly refuges or foster programs like "Pets in Crisis" early on.
+            </div>
+        </div>
+
+        <div id="btn-2" class="next-arrow-btn" onclick="showNext(4)">
+            NEXT
+        </div>
+
+        <div id="step-4" class="step-card">
+            <div class="step-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+                LGBTQIA+ Communities
+            </div>
+            <div class="step-content">
+                Consider that planning often involves "identity safety". Recognise the threat of being "outed" or judged as tools of control. Fear of exclusion from safe community spaces can prevent someone from reaching out.
+            </div>
+        </div>
+
+        <div id="btn-3" class="next-arrow-btn" onclick="showNext(5)">
+            NEXT
+        </div>
+
+        <div id="step-5" class="step-card">
+            <div class="step-title">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    <path d="M7 13.5h2l1-3 2 6 1-3h2" />
+                </svg>
+                Elderly & Disability
+            </div>
+            <div class="step-content">
+                Consider how accessibility impacts safety. You might suggest ensuring access to mobility aids and medications, or using communication supports like Auslan or Easy English resources.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showNext(index) {
+            const currentTrigger = index <= 3 ? (index === 3 ? null : document.getElementById(`btn-${index-1}`)) : document.getElementById(`btn-${index-2}`);
+            if (currentTrigger) currentTrigger.classList.remove('active-pulse');
+            
+            if (index === 3) document.getElementById('bend-0').classList.remove('active-pulse');
+
+            const nextCard = document.getElementById(`step-${index}`);
+            if (nextCard) {
+                nextCard.classList.add('visible');
+                
+                if (index === 1) {
+                    const b1 = document.getElementById('btn-1');
+                    b1.classList.add('visible', 'active-pulse');
+                }
+                if (index === 2) {
+                    const bend = document.getElementById('bend-0');
+                    bend.classList.add('visible', 'active-pulse');
+                }
+                if (index === 3) {
+                    const b2 = document.getElementById('btn-2');
+                    b2.classList.add('visible', 'active-pulse');
+                }
+                if (index === 4) {
+                    const b3 = document.getElementById('btn-3');
+                    b3.classList.add('visible', 'active-pulse');
+                }
+
+                nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+    </script>
+</body>
+</html>
